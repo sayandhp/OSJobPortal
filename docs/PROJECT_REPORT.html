@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project 2 Report — OpenHire Open Source Job Portal</title>
+    <style>
+      :root {
+        --ink: #0f172a;
+        --secondary: #334155;
+        --muted: #64748b;
+        --accent: #1d4ed8;
+        --teal: #0f766e;
+        --border: #e2e8f0;
+        --bg-soft: #f8fafc;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        color: var(--ink);
+        background: #eef2f6;
+        line-height: 1.58;
+        font-size: 14px;
+      }
+
+      .report-shell {
+        max-width: 960px;
+        margin: 28px auto;
+        background: #ffffff;
+        box-shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .page {
+        padding: 46px 52px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .cover {
+        min-height: 920px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background:
+          radial-gradient(ellipse 75% 50% at 90% 5%, rgba(29, 78, 216, 0.14), transparent 65%),
+          radial-gradient(ellipse 65% 45% at 5% 95%, rgba(15, 118, 110, 0.12), transparent 65%),
+          #ffffff;
+        page-break-after: always;
+      }
+
+      .cover-badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .cover h1 {
+        font-size: 42px;
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        margin: 22px 0 14px;
+      }
+
+      .cover h1 span {
+        color: var(--accent);
+      }
+
+      .cover-subtitle {
+        font-size: 18px;
+        color: var(--secondary);
+        max-width: 650px;
+      }
+
+      .cover-meta {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 28px;
+        border-top: 2px solid var(--ink);
+      }
+
+      .cover-meta td {
+        padding: 13px 10px;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+      }
+
+      .cover-meta td:first-child {
+        width: 210px;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+        font-size: 11.5px;
+        letter-spacing: 0.05em;
+      }
+
+      h2 {
+        font-size: 21px;
+        color: var(--ink);
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: 7px;
+        margin: 0 0 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .sec-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 27px;
+        height: 27px;
+        border-radius: 7px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      h3 {
+        font-size: 15px;
+        color: var(--ink);
+        margin: 16px 0 7px;
+      }
+
+      p { margin: 0 0 10px; color: var(--secondary); }
+      ul { margin: 6px 0 12px; padding-left: 20px; color: var(--secondary); }
+      li { margin-bottom: 4px; }
+
+      code {
+        background: #f1f5f9;
+        padding: 1px 5px;
+        border-radius: 4px;
+        font-size: 12px;
+        color: #0f172a;
+        font-family: "Cascadia Code", "Consolas", monospace;
+      }
+
+      pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 12px 15px;
+        border-radius: 10px;
+        overflow-x: hidden;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 10.4px;
+        line-height: 1.4;
+        font-family: "Cascadia Code", "Consolas", monospace;
+        margin: 8px 0 12px;
+        break-inside: avoid;
+      }
+
+      table.data {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0 16px;
+        font-size: 12.8px;
+      }
+
+      table.data th {
+        text-align: left;
+        background: var(--bg-soft);
+        padding: 9px 11px;
+        border: 1px solid var(--border);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+
+      table.data td {
+        padding: 8px 11px;
+        border: 1px solid var(--border);
+        vertical-align: top;
+        color: var(--secondary);
+      }
+
+      .shot-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        margin-top: 12px;
+      }
+
+      .shot-card {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--bg-soft);
+        page-break-inside: avoid;
+      }
+
+      .shot-card img {
+        width: 100%;
+        display: block;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .shot-card.mobile img {
+        max-width: 310px;
+        margin: 16px auto;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+      }
+
+      .shot-caption {
+        padding: 11px 15px;
+        background: #fff;
+      }
+
+      .shot-caption strong {
+        display: block;
+        font-size: 13.5px;
+        color: var(--ink);
+        margin-bottom: 2px;
+      }
+
+      .shot-caption span {
+        font-size: 12.3px;
+        color: var(--muted);
+      }
+
+      .er-wrap {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #f8fafc;
+        padding: 14px;
+        margin: 12px 0 16px;
+        page-break-inside: avoid;
+      }
+
+      .challenge-item {
+        border-left: 3px solid var(--accent);
+        background: var(--bg-soft);
+        padding: 8px 13px;
+        border-radius: 0 8px 8px 0;
+        margin-bottom: 8px;
+        page-break-inside: avoid;
+        font-size: 12.4px;
+      }
+
+      .challenge-item strong { color: var(--ink); }
+
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+
+      @media print {
+        body { background: #fff; font-size: 11.2px; line-height: 1.46; }
+        .report-shell { max-width: none; margin: 0; box-shadow: none; border-radius: 0; }
+        .page { padding: 2px 4px 10px; border-bottom: none; }
+        .page-break { break-before: page; page-break-before: always; }
+        .cover { min-height: 262mm; padding: 20px 12px; }
+        .shot-grid { gap: 16px; }
+        .shot-card { break-inside: avoid; page-break-inside: avoid; }
+        .shot-card img { max-height: 215mm; width: auto; max-width: 100%; margin: 0 auto; object-fit: contain; }
+        .shot-card.mobile img { max-width: 240px; max-height: 160mm; }
+        .shot-caption { padding: 9px 13px; }
+        .challenge-item { padding: 7px 12px; margin-bottom: 7px; font-size: 11px; line-height: 1.42; }
+        table.data tr, .er-wrap, .challenge-item { break-inside: avoid; page-break-inside: avoid; }
+        h2 { margin-top: 10px; margin-bottom: 10px; font-size: 18px; }
+        h3 { margin: 10px 0 5px; font-size: 13.5px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="report-shell">
+      <!-- 1. COVER PAGE -->
+      <section class="page cover">
+        <div>
+          <span class="cover-badge">Project 2 · Submission Report</span>
+          <h1>OpenHire — <span>Open Source Job Portal</span></h1>
+          <p class="cover-subtitle">
+            Full-stack job portal built with React, Python, Django REST Framework, HTML5, CSS3,
+            JavaScript, and SQL. Supports role-based JWT auth, multi-facet search, resume uploads,
+            application tracking, and employer applicant review.
+          </p>
+        </div>
+
+        <div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px;">
+            <span class="cover-badge" style="background:#f0fdfa;border-color:#99f6e4;color:#0f766e;">React 18</span>
+            <span class="cover-badge" style="background:#f0fdfa;border-color:#99f6e4;color:#0f766e;">Python 3.12</span>
+            <span class="cover-badge" style="background:#f0fdfa;border-color:#99f6e4;color:#0f766e;">Django REST Framework</span>
+            <span class="cover-badge" style="background:#f0fdfa;border-color:#99f6e4;color:#0f766e;">HTML5 · CSS3 · JS</span>
+            <span class="cover-badge" style="background:#f0fdfa;border-color:#99f6e4;color:#0f766e;">SQL</span>
+          </div>
+
+          <table class="cover-meta">
+            <tr><td>Project Title</td><td><strong>Project 2 — OpenHire: Open Source Job Portal</strong></td></tr>
+            <tr><td>Student Name</td><td>Sayandh P</td></tr>
+            <tr><td>Course Name</td><td>Full Stack Web Development</td></tr>
+            <tr><td>Instructor's Name</td><td>Sanjana</td></tr>
+            <tr><td>Submission Date</td><td>December 24, 2026</td></tr>
+            <tr><td>License</td><td>MIT Open Source License</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. INTRODUCTION & 3. PROJECT STRUCTURE -->
+      <section class="page">
+        <h2><span class="sec-num">2</span> Introduction</h2>
+        <p>
+          OpenHire is an open-source job portal built as a full-stack web app. Job seekers search
+          openings, save listings, apply with a resume, and keep track of application status.
+          Employers post roles, edit or close them, and review applicants from one dashboard.
+        </p>
+        <p>
+          The frontend is a React single-page app proxying to a Django REST Framework API over JSON
+          and multipart <code>FormData</code>. Data lives in a normalized relational SQL
+          database—SQLite3 by default for quick local setup, with PostgreSQL ready through
+          <code>.env</code>.
+        </p>
+        <h3>Goals</h3>
+        <ul>
+          <li>Build a working full-stack app with React, HTML5, CSS3, JavaScript, Python, Django, and SQL.</li>
+          <li>Separate job seeker and employer access with JWT auth and server-side permission checks.</li>
+          <li>Support keyword search, combinable filters, sorting, and pagination against indexed SQL tables.</li>
+          <li>Give seekers an application tracker and saved jobs tab; give employers job CRUD, filled/reopen toggles, and applicant review.</li>
+          <li>Cover baseline security: PBKDF2 hashing, ORM parameterization, upload validation, CORS allowlisting, and rate throttling.</li>
+          <li>Ship the repo ready for contributors with tests, a clear <code>README.md</code>, contribution notes, and an MIT license.</li>
+        </ul>
+
+        <h2 style="margin-top:24px;"><span class="sec-num">3</span> Project Structure</h2>
+        <p>
+          The repo separates backend, frontend, database schema, and docs into top-level folders:
+        </p>
+        <pre>ln/
+├── backend/
+│   ├── config/          # settings.py, urls.py, wsgi.py, asgi.py
+│   ├── accounts/        # User, SeekerProfile, WorkExperience, EmployerProfile, JWT auth, tests
+│   ├── jobs/            # Job, Application, SavedJob, permissions, filters, seed_data, tests
+│   ├── media/           # Uploaded resumes (gitignored)
+│   ├── manage.py
+│   ├── requirements.txt
+│   └── .env.example
+├── frontend/
+│   ├── src/api/         # client.js (fetch + automatic JWT refresh)
+│   ├── src/context/     # AuthContext.jsx (global auth session)
+│   ├── src/components/  # Navbar, Footer, JobCard, StatusBadge, Modal, ProtectedRoute
+│   ├── src/pages/       # Home, Jobs, JobDetail, Login, Register, SeekerDashboard,
+│   │                    # EmployerDashboard, PostEditJob, Profile, NotFound
+│   ├── src/styles/      # global.css, layout.css, components.css, pages.css
+│   ├── src/utils/       # format.js (currency, dates, initials, helpers)
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+├── database/schema.sql  # Complete SQL DDL schema (tables, FKs, constraints, indexes)
+├── docs/                # PROJECT_REPORT.{md,html,pdf} + screenshots/
+├── LICENSE              # MIT License
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+└── README.md</pre>
+      </section>
+
+      <!-- 4. TECHNICAL STACK & 5. FEATURES -->
+      <section class="page page-break">
+        <h2><span class="sec-num">4</span> Technical Stack</h2>
+        <table class="data">
+          <thead>
+            <tr><th style="width:22%;">Category</th><th style="width:36%;">Technologies</th><th>What It Handles</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Frontend Core</strong></td><td>HTML5, CSS3, JavaScript (ES6+)</td><td>Page markup, responsive Grid/Flexbox layout, client logic</td></tr>
+            <tr><td><strong>Frontend UI</strong></td><td>React 18, React Router 6, Lucide React</td><td>Components, state, client-side routing, icons</td></tr>
+            <tr><td><strong>Build Tool</strong></td><td>Vite 5</td><td>Dev server, <code>/api</code> &amp; <code>/media</code> proxy, production build</td></tr>
+            <tr><td><strong>Backend Core</strong></td><td>Python 3.12, Django 6.1, DRF 3.18</td><td>REST endpoints, ORM, validation, CLI commands, admin UI</td></tr>
+            <tr><td><strong>Authentication</strong></td><td>SimpleJWT 5.5</td><td>JWT access/refresh tokens, rotation, blacklist on logout</td></tr>
+            <tr><td><strong>Security &amp; Config</strong></td><td>django-cors-headers, python-dotenv</td><td>CORS origin allowlist and <code>.env</code> configuration</td></tr>
+            <tr><td><strong>Database</strong></td><td>SQL (SQLite3 default / PostgreSQL-ready)</td><td>Normalized relational tables, foreign keys, indexes</td></tr>
+            <tr><td><strong>Testing &amp; VCS</strong></td><td>Django APITestCase, Git, GitHub</td><td>Automated API/security tests and open-source hosting</td></tr>
+          </tbody>
+        </table>
+
+        <h2 style="margin-top:24px;"><span class="sec-num">5</span> Features and Functionalities</h2>
+        <table class="data">
+          <thead>
+            <tr><th style="width:28%;">Requirement</th><th>What Was Built</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. Registration &amp; Auth</strong></td><td>Dual-role sign-up (Job Seeker / Employer), email login, PBKDF2 hashing, 2h access / 7d refresh JWTs with auto-refresh and logout blacklist, React + DRF role guards, and demo fill buttons on login.</td></tr>
+            <tr><td><strong>2. Job Listing Creation</strong></td><td>Employers post roles with title, company, category, description, responsibilities, requirements, location, job type, work mode, experience level, salary band, skills, and validated future deadline.</td></tr>
+            <tr><td><strong>3. Search &amp; Filtering</strong></td><td>Keyword search across title, company, skills, and description; location filter; checkboxes for job type, work mode, and experience; min salary and status filters; sorting, URL query sync, and pagination.</td></tr>
+            <tr><td><strong>4. Job Application</strong></td><td>Apply modal with cover letter, portfolio URL, and optional resume upload (PDF/DOC/DOCX &le; 5 MB). Duplicate prevention via SQL unique constraint. Seeker dashboard shows KPIs, status filters, withdrawal, and saved jobs.</td></tr>
+            <tr><td><strong>5. Employer Dashboard</strong></td><td>Summary counts, listings table with Edit, Delete (with confirmation), Mark Filled / Reopen toggles, and an Applicants modal with candidate profiles, cover letters, status dropdown, and internal notes.</td></tr>
+            <tr><td><strong>6. User Profiles</strong></td><td>Seekers edit contact details, headline, bio, skills (live chips), education, links, default resume, and <code>work_experiences</code> rows. Employers edit company info shown on their job pages.</td></tr>
+            <tr><td><strong>7. Responsive Design</strong></td><td>Modular CSS3 breakpoints for desktop, tablet, and phone (<code>390px</code>); collapsible filter panel, mobile nav drawer, focus outlines, semantic HTML5, and ARIA labels.</td></tr>
+            <tr><td><strong>8. Tech Stack &amp; 9. DB</strong></td><td>React/HTML/CSS/JS frontend connected to Django REST API and a normalized 7-table SQL database (<code>schema.sql</code> included).</td></tr>
+            <tr><td><strong>10. Security Measures</strong></td><td>Password validators, ownership checks across API views, ORM SQL injection protection, React XSS escaping, upload extension/size validation, CORS allowlist, security headers, and DRF rate throttling.</td></tr>
+            <tr><td><strong>11. Open Source &amp; 12. Tests</strong></td><td>MIT License, <code>CONTRIBUTING.md</code>, <code>CODE_OF_CONDUCT.md</code>, <code>README.md</code>, 12 passing Django API/security tests, clean Vite build, and 0 browser console errors.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 6. SCREENSHOTS -->
+      <section class="page page-break">
+        <h2><span class="sec-num">6</span> Screenshots and Visuals</h2>
+        <p>Captured directly from the running OpenHire app with seeded SQL demo data loaded:</p>
+
+        <div class="shot-grid">
+          <figure class="shot-card">
+            <img src="screenshots/01-home-desktop.png" alt="Home Landing Page" />
+            <figcaption class="shot-caption">
+              <strong>Figure 6.1 — Home Landing Page (Desktop)</strong>
+              <span>Hero search bar, quick tech pills, live stats from /api/stats/, featured open jobs, three-step workflow, and seeker/employer CTAs.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <img src="screenshots/02-jobs-browse.png" alt="Job Search and Filtering Page" />
+            <figcaption class="shot-caption">
+              <strong>Figure 6.2 — Job Search and Filtering</strong>
+              <span>Sidebar filters (job type, work mode, experience, salary, status), sort dropdown, and job cards with bookmark toggles.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <img src="screenshots/03-job-detail.png" alt="Job Detail Page" />
+            <figcaption class="shot-caption">
+              <strong>Figure 6.3 — Job Detail Page</strong>
+              <span>Full description, responsibilities, requirements, required skills, sticky Position Summary sidebar, and Apply Now button.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <img src="screenshots/04-login-page.png" alt="Login Page" />
+            <figcaption class="shot-caption">
+              <strong>Figure 6.4 — Sign In Page with Demo Buttons</strong>
+              <span>Email/password login with show/hide toggle and quick demo fill buttons for either role.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <img src="screenshots/05-seeker-dashboard.png" alt="Job Seeker Dashboard" />
+            <figcaption class="shot-caption">
+              <strong>Figure 6.5 — Job Seeker Dashboard</strong>
+              <span>KPI counts, tabs for My Applications and Saved Jobs, status filter dropdown, status badges, and Withdraw controls.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <img src="screenshots/06-profile-page.png" alt="Candidate Profile Page" />
+            <figcaption class="shot-caption">
+              <strong>Figure 6.6 — Candidate Profile and Work History</strong>
+              <span>Contact fields, headline, bio, live skill chip preview, links, resume upload, and work_experiences entries.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <img src="screenshots/07-employer-dashboard.png" alt="Employer Dashboard" />
+            <figcaption class="shot-caption">
+              <strong>Figure 6.7 — Employer Dashboard</strong>
+              <span>Employer counts, posted jobs table, applicant count triggers, Edit/Delete actions, and Mark Filled / Reopen toggles.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <img src="screenshots/08-employer-applicants.png" alt="Employer Applicants Modal" />
+            <figcaption class="shot-caption">
+              <strong>Figure 6.8 — Employer Applicants Review Modal</strong>
+              <span>Candidate profiles, skills, cover letters, status dropdowns, and internal reviewer notes.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <img src="screenshots/09-post-job-form.png" alt="Post a New Job Listing Form" />
+            <figcaption class="shot-caption">
+              <strong>Figure 6.9 — Post a New Job Listing Form</strong>
+              <span>Employer form with client-side and server-side validation for deadlines, salaries, and required fields.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card mobile">
+            <img src="screenshots/10-mobile-home.png" alt="Mobile Responsive Home Page" />
+            <figcaption class="shot-caption">
+              <strong>Figure 6.10 — Mobile Responsive View (390 &times; 844)</strong>
+              <span>Phone viewport with the hamburger menu button, stacked search fields, and two-column metric cards.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 7. DATABASE STRUCTURE -->
+      <section class="page page-break">
+        <h2><span class="sec-num">7</span> Database Structure</h2>
+        <p>
+          The schema is normalized across 7 app tables managed by Django migrations, with reference
+          DDL saved at <code>database/schema.sql</code>. SQLite3 runs out of the box, and
+          PostgreSQL can be turned on via <code>.env</code>.
+        </p>
+
+        <div class="er-wrap">
+          <svg viewBox="0 0 860 390" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OpenHire Entity Relationship Diagram">
+            <defs>
+              <style>
+                .tbl { fill: #fff; stroke: #cbd5e1; stroke-width: 1.5; }
+                .hdr { fill: #1d4ed8; }
+                .hdr-t { fill: #0f766e; }
+                .hdr-s { fill: #334155; }
+                .ht { fill: #fff; font: 700 12px "Segoe UI", sans-serif; }
+                .ft { fill: #334155; font: 11px "Cascadia Code", Consolas, monospace; }
+                .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+                .lbl { fill: #475569; font: 600 10px "Segoe UI", sans-serif; }
+              </style>
+            </defs>
+
+            <!-- Connectors -->
+            <path class="ln" d="M220 95 L320 65" />
+            <path class="ln" d="M220 120 L320 185" />
+            <path class="ln" d="M520 65 L615 65" />
+            <path class="ln" d="M120 190 L120 265 L320 295" />
+            <path class="ln" d="M520 295 L615 225" />
+            <path class="ln" d="M520 325 L615 340" />
+            <path class="ln" d="M220 155 L270 155 L270 250 L615 205" stroke-dasharray="4 3" />
+
+            <text class="lbl" x="255" y="72">1:1</text>
+            <text class="lbl" x="255" y="150">1:1</text>
+            <text class="lbl" x="556" y="57">1:N</text>
+            <text class="lbl" x="210" y="286">1:N (posts)</text>
+            <text class="lbl" x="555" y="255">1:N</text>
+            <text class="lbl" x="555" y="346">1:N</text>
+
+            <!-- users -->
+            <rect class="tbl" x="20" y="35" width="200" height="155" rx="8" />
+            <rect class="hdr" x="20" y="35" width="200" height="28" rx="8" />
+            <rect class="hdr" x="20" y="51" width="200" height="12" />
+            <text class="ht" x="32" y="54">users</text>
+            <text class="ft" x="32" y="82">PK  id (BIGINT)</text>
+            <text class="ft" x="32" y="99">UK  email, username</text>
+            <text class="ft" x="32" y="116">    password (PBKDF2)</text>
+            <text class="ft" x="32" y="133">    role (seeker|employer)</text>
+            <text class="ft" x="32" y="150">    first_name, last_name</text>
+            <text class="ft" x="32" y="167">    phone, location</text>
+
+            <!-- seeker_profiles -->
+            <rect class="tbl" x="320" y="18" width="200" height="118" rx="8" />
+            <rect class="hdr-t" x="320" y="18" width="200" height="28" rx="8" />
+            <rect class="hdr-t" x="320" y="34" width="200" height="12" />
+            <text class="ht" x="332" y="37">seeker_profiles</text>
+            <text class="ft" x="332" y="64">PK  id</text>
+            <text class="ft" x="332" y="81">FK  user_id (UNIQUE)</text>
+            <text class="ft" x="332" y="98">    headline, bio, skills</text>
+            <text class="ft" x="332" y="115">    education, resume, URLs</text>
+
+            <!-- work_experiences -->
+            <rect class="tbl" x="615" y="18" width="220" height="118" rx="8" />
+            <rect class="hdr-t" x="615" y="18" width="220" height="28" rx="8" />
+            <rect class="hdr-t" x="615" y="34" width="220" height="12" />
+            <text class="ht" x="627" y="37">work_experiences</text>
+            <text class="ft" x="627" y="64">PK  id</text>
+            <text class="ft" x="627" y="81">FK  seeker_profile_id</text>
+            <text class="ft" x="627" y="98">    job_title, company</text>
+            <text class="ft" x="627" y="115">    start_date, end_date</text>
+
+            <!-- employer_profiles -->
+            <rect class="tbl" x="320" y="150" width="200" height="98" rx="8" />
+            <rect class="hdr-s" x="320" y="150" width="200" height="28" rx="8" />
+            <rect class="hdr-s" x="320" y="166" width="200" height="12" />
+            <text class="ht" x="332" y="169">employer_profiles</text>
+            <text class="ft" x="332" y="196">PK  id</text>
+            <text class="ft" x="332" y="213">FK  user_id (UNIQUE)</text>
+            <text class="ft" x="332" y="230">    company_name, industry</text>
+
+            <!-- jobs -->
+            <rect class="tbl" x="320" y="262" width="200" height="116" rx="8" />
+            <rect class="hdr" x="320" y="262" width="200" height="28" rx="8" />
+            <rect class="hdr" x="320" y="278" width="200" height="12" />
+            <text class="ht" x="332" y="281">jobs</text>
+            <text class="ft" x="332" y="308">PK  id</text>
+            <text class="ft" x="332" y="325">FK  employer_id -&gt; users</text>
+            <text class="ft" x="332" y="342">    title, location, type</text>
+            <text class="ft" x="332" y="359">    salary, deadline, status</text>
+
+            <!-- applications -->
+            <rect class="tbl" x="615" y="158" width="220" height="122" rx="8" />
+            <rect class="hdr" x="615" y="158" width="220" height="28" rx="8" />
+            <rect class="hdr" x="615" y="174" width="220" height="12" />
+            <text class="ht" x="627" y="177">applications</text>
+            <text class="ft" x="627" y="204">PK  id</text>
+            <text class="ft" x="627" y="221">FK  job_id, applicant_id</text>
+            <text class="ft" x="627" y="238">UK  (job_id, applicant_id)</text>
+            <text class="ft" x="627" y="255">    cover_letter, resume</text>
+            <text class="ft" x="627" y="271">    status, employer_notes</text>
+
+            <!-- saved_jobs -->
+            <rect class="tbl" x="615" y="298" width="220" height="80" rx="8" />
+            <rect class="hdr-s" x="615" y="298" width="220" height="28" rx="8" />
+            <rect class="hdr-s" x="615" y="314" width="220" height="12" />
+            <text class="ht" x="627" y="317">saved_jobs</text>
+            <text class="ft" x="627" y="344">PK  id  |  UK (user, job)</text>
+            <text class="ft" x="627" y="361">FK  user_id, job_id</text>
+          </svg>
+        </div>
+
+        <table class="data">
+          <thead>
+            <tr><th>Table</th><th>Cardinality</th><th>Constraints &amp; Indexes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>users</code></td><td>Base entity</td><td><code>UNIQUE(email)</code>, <code>UNIQUE(username)</code>, role CHECK constraint, index on <code>role</code>.</td></tr>
+            <tr><td><code>seeker_profiles</code></td><td>1:1 with <code>users</code></td><td><code>UNIQUE(user_id)</code> FK with cascade delete.</td></tr>
+            <tr><td><code>work_experiences</code></td><td>N:1 with <code>seeker_profiles</code></td><td>Ordered by current role and most recent start date.</td></tr>
+            <tr><td><code>employer_profiles</code></td><td>1:1 with <code>users</code></td><td><code>UNIQUE(user_id)</code> FK with cascade delete.</td></tr>
+            <tr><td><code>jobs</code></td><td>N:1 with <code>users</code></td><td>Composite indexes on <code>(status, application_deadline)</code> and <code>(job_type, work_mode)</code>.</td></tr>
+            <tr><td><code>applications</code></td><td>N:1 with <code>jobs</code> &amp; <code>users</code></td><td><code>UNIQUE(job_id, applicant_id)</code> blocks duplicate submissions; indexed on <code>status</code>.</td></tr>
+            <tr><td><code>saved_jobs</code></td><td>N:1 with <code>users</code> &amp; <code>jobs</code></td><td><code>UNIQUE(user_id, job_id)</code> blocks duplicate bookmarks.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 8. CHALLENGES, 9. CONCLUSION, 10. GITHUB -->
+      <section class="page page-break">
+        <h2><span class="sec-num">8</span> Challenges Faced</h2>
+        <div class="challenge-item">
+          <strong>Role Isolation on the API:</strong> Hiding UI buttons doesn't secure endpoints. I wrote custom DRF permissions (<code>IsEmployer</code>, <code>IsJobSeeker</code>, <code>IsJobOwnerOrReadOnly</code>) plus ownership checks in views so cross-employer requests return <code>403 Forbidden</code>, verified by automated tests.
+        </div>
+        <div class="challenge-item">
+          <strong>Concurrent JWT Refreshes:</strong> Multiple requests hitting an expired access token at the same time can race and drop the session. Storing a single in-flight <code>refreshPromise</code> in <code>frontend/src/api/client.js</code> makes callers wait for one refresh, rotate tokens once, and retry.
+        </div>
+        <div class="challenge-item">
+          <strong>Resume Uploads Next to JSON:</strong> Supporting PDF/DOC/DOCX uploads inside profile and application forms meant adding <code>MultiPartParser</code> / <code>FormParser</code> to DRF views, sharing <code>validate_resume_file</code> (extension + 5 MB cap), and switching the client wrapper to <code>FormData</code> when a file is attached.
+        </div>
+        <div class="challenge-item">
+          <strong>Avoiding N+1 Queries on Search:</strong> Mixing keywords, location, checkboxes, salary filters, sorting, and per-user applied/saved flags can trigger extra queries per card. Using <code>select_related</code>, <code>Count</code> annotations, precomputed ID sets, and composite SQL indexes kept queries tight.
+        </div>
+        <div class="challenge-item">
+          <strong>Mobile Layouts (390px):</strong> Narrow screens needed a slide-down menu below <code>860px</code>, collapsible filters below <code>1024px</code>, horizontally scrollable data tables, and stacked applicant action rows below <code>640px</code>.
+        </div>
+        <div class="challenge-item">
+          <strong>PowerShell Script Policy:</strong> Windows PowerShell 5.1 blocked <code>npm.ps1</code>. Running <code>npm.cmd</code> handled installs, dev server startup, and builds, so I documented that note in <code>README.md</code>.
+        </div>
+
+        <h2 style="margin-top:16px;"><span class="sec-num">9</span> Conclusion</h2>
+        <p>
+          OpenHire covers all 12 Project 2 requirements. The React frontend ships 10 responsive pages
+          with zero console errors. The Django REST API handles JWT auth, role checks, and file
+          validation with 12 passing tests. Data lives in a normalized 7-table SQL schema
+          (<code>database/schema.sql</code>), alongside <code>README.md</code>, <code>LICENSE</code>,
+          <code>CONTRIBUTING.md</code>, <code>CODE_OF_CONDUCT.md</code>, and <code>.env.example</code>.
+        </p>
+        <p>
+          A few takeaways stood out while building it: enforce authorization on the backend first,
+          push uniqueness and foreign-key rules into SQL instead of relying solely on Python code,
+          dedupe JWT refresh calls in SPA fetch clients, and test real rendered pages in a browser
+          before wrapping up.
+        </p>
+
+        <h2 style="margin-top:16px;"><span class="sec-num">10</span> GitHub Repository</h2>
+        <p>
+          <strong>Repository URL:</strong>
+          <a href="https://github.com/sayandhp/OSJobPortal" style="color:var(--accent); font-weight:600; text-decoration:underline;">https://github.com/sayandhp/OSJobPortal</a>
+          &nbsp;|&nbsp;
+          <strong>Branch:</strong> <code>main</code> &nbsp;|&nbsp;
+          <strong>License:</strong> MIT
+        </p>
+        <pre>git init
+git add .
+git commit -m "Initial commit: OpenHire Open Source Job Portal"
+git branch -M main
+git remote add origin https://github.com/sayandhp/OSJobPortal.git
+git push -u origin main</pre>
+        <p style="font-size:11px; color:var(--muted); margin-bottom:0;">
+          Includes source code (<code>backend/</code>, <code>frontend/</code>), SQL DDL
+          (<code>database/schema.sql</code>), report (<code>docs/PROJECT_REPORT.md</code>,
+          <code>.html</code>, <code>.pdf</code>), screenshots (<code>docs/screenshots/</code>),
+          <code>README.md</code>, <code>LICENSE</code>, <code>CONTRIBUTING.md</code>, and
+          <code>CODE_OF_CONDUCT.md</code>.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
